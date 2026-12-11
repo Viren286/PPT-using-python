@@ -2,10 +2,10 @@
 """
 Travel Planning Research — Premium Presentation Generator
 =========================================================
-Run from the folder containing your image files:
-    python generate_presentation.py
+Run from anywhere (images are loaded from this script's folder):
+    python ppt1.py
 
-Output: travel_planning_research.pptx
+Output: travel_planning_research.pptx, saved next to this script
 Requires: python-pptx  matplotlib  Pillow  numpy
     pip install python-pptx matplotlib Pillow numpy
 """
@@ -125,11 +125,18 @@ def mtx(slide, items, x, y, w, h, wrap=True):
         r.font.color.rgb = rgb(d.get('col', WHT))
     return tb
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
 def add_img(slide, path, x, y, w, h):
-    if path and os.path.exists(str(path)):
-        slide.shapes.add_picture(str(path),
-                                  Inches(x), Inches(y), Inches(w), Inches(h))
+    """Add an image if it exists. Relative paths resolve from this script's folder."""
+    if not path:
+        return False
+    full = path if os.path.isabs(str(path)) else os.path.join(BASE_DIR, str(path))
+    if os.path.exists(full):
+        slide.shapes.add_picture(full, Inches(x), Inches(y), Inches(w), Inches(h))
         return True
+    print(f"  (image not found, using fallback: {path})")
     return False
 
 # ───────────────────────────────────────────────────
@@ -1131,10 +1138,10 @@ def build():
     print('Building slide 19 — Gap Analysis Chart ...')
     slide_gap_chart(prs)
 
-    out = 'travel_planning_research.pptx'
+    out = os.path.join(BASE_DIR, 'travel_planning_research.pptx')
     prs.save(out)
     print(f'\n✅  Saved → {out}  ({prs.slides.__len__()} slides)')
     return out
 
 if __name__ == '__main__':
-    build()
+    build()
