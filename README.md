@@ -13,7 +13,7 @@ The deck is saved as `travel_planning_research.pptx` next to the script. A pre-b
 
 ## Images
 
-The slides use the PNGs in this folder (`travel_hero.png`, `research_interview.png`, `icon_*.png`, …). They're loaded from the script's own folder, so you can run it from anywhere. If an image is missing, the script prints a note and draws a styled placeholder instead.
+The slides use the PNGs in this folder (`travel_hero.png`, `research_interview.png`, `icon_*.png`, …). They're loaded from the script's own folder, so you can run it from anywhere. If an image is missing, the script prints a note, and most slides draw a text or emoji placeholder in its place.
 
 ## Editing the content
 
